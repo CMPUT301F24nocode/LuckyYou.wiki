@@ -1,80 +1,48 @@
 <html>
 <body>
-<div class="container">
-  <h1>Welcome to the LuckyYou Wiki!</h1>
-  <p>This mobile application is designed to help people sign up for community center events using a fair and accessible lottery system.</p>
-
-  <h2>Members:</h2>
-  <table>
+  <h1>Members:</h1>
+  <table border="1" cellpadding="10" cellspacing="0">
     <thead>
       <tr>
         <th>CCID</th>
-        <th>GitHub Username</th>
+        <th>Github Username</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>prabhjo4</td>
-        <td><a href="https://github.com/prabhjot2401" target="_blank">prabhjot2401</a></td>
+        <td>prabhjot2401</td>
       </tr>
       <tr>
         <td>muhtasi3</td>
-        <td><a href="https://github.com/FuadCd" target="_blank">FuadCd</a></td>
+        <td>FuadCd</td>
       </tr>
       <tr>
         <td>ashra1</td>
-        <td><a href="https://github.com/ashra1-ai" target="_blank">ashra1-ai</a></td>
+        <td>ashra1-ai</td>
       </tr>
       <tr>
         <td>aryan8</td>
-        <td><a href="https://github.com/Aryaninfinity" target="_blank">Aryaninfinity</a></td>
+        <td>Aryaninfinity</td>
       </tr>
       <tr>
         <td>ksikder</td>
-        <td><a href="https://github.com/kaustaxvv" target="_blank">kaustaxvv</a></td>
+        <td>kaustaxvv</td>
       </tr>
       <tr>
         <td>rik</td>
-        <td><a href="https://github.com/Rik-Mukh" target="_blank">Rik-Mukh</a></td>
+        <td>Rik-Mukh</td>
       </tr>
     </tbody>
   </table>
+<!DOCTYPE html>
 
-  <h2>Meetings</h2>
-  <ul>
-    <li><a href="https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-1-%E2%80%90-October-10,-2024" target="_blank">Meeting 1</a></li>
-    <li><a href="https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-2-%E2%80%90-October-20,-2024" target="_blank">Meeting 2</a></li>
-  </ul>
+# Meetings
+[Meeting 1](https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-1-%E2%80%90-October-10,-2024)
+[Meeting 2](https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-1-%E2%80%90-October-10,-2024)
 
-  <h3>Meeting 1 Summary</h3>
-  <h4>Takeaways</h4>
-  <ul>
-    <li><strong>Product Backlog</strong>: Completed by all team members.</li>
-    <li><strong>Work Distribution for Project Part 2</strong>:
-      <ul>
-        <li>Storyboarding: Prabhjot, Rik, Aryan</li>
-        <li>Designing CRC: Kanishk, Fuad, Kaustav</li>
-      </ul>
-    </li>
-    <li><strong>GitHub Repository</strong>: All team members set up and familiarized themselves with the repository.</li>
-  </ul>
+<!-- Add your meeting details here -->
 
-  <h3>Meeting 2 Summary</h3>
-  <h4>Takeaways</h4>
-  <ul>
-    <li><strong>Admin Module</strong>: Rik is responsible for developing this feature, focusing on event and participant management.</li>
-    <li><strong>Organizer Module</strong>: Kanishk and Fuad are working on creating tools for event setup and management.</li>
-    <li><strong>User Module</strong>: Aryan, Prabhjot, and Kaustav are enhancing the user experience for signing up via the lottery system.</li>
-    <li><strong>Lottery Algorithm</strong>: The team discussed refining the algorithm to ensure fairness.</li>
-    <li><strong>UI Enhancements</strong>: Improvements to the user interface for better interaction and feedback handling.</li>
-  </ul>
-
-  <h2>Project Milestones</h2>
-  <ul>
-    <li><a href="https://github.com/CMPUT301F24nocode/nocode-events/tree/main/doc" target="_blank">Team Members</a></li>
-    <li><a href="https://github.com/orgs/CMPUT301F24nocode/projects/2" target="_blank">Product Backlog</a></li>
-  </ul>
-</div>
-
-</body>
-</html>
+## Project Milestones
+- [Team Members](https://github.com/CMPUT301F24nocode/nocode-events/tree/main/doc)
+- [Product Backlog](https://github.com/orgs/CMPUT301F24nocode/projects/2)
