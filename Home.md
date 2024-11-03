@@ -1,50 +1,5 @@
-<!DOCTYPE html>
 <html>
-<head>
-  <title>LuckyYou Wiki</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      background-color: #f4f4f4;
-      color: #333;
-      margin: 0;
-      padding: 0;
-    }
-    h1, h2, h3 {
-      color: #0056b3;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-    }
-    th, td {
-      padding: 12px;
-      text-align: left;
-      border: 1px solid #ddd;
-    }
-    th {
-      background-color: #f2f2f2;
-    }
-    a {
-      color: #0056b3;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .container {
-      max-width: 800px;
-      margin: auto;
-      padding: 20px;
-      background: #fff;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-  </style>
-</head>
 <body>
-
 <div class="container">
   <h1>Welcome to the LuckyYou Wiki!</h1>
   <p>This mobile application is designed to help people sign up for community center events using a fair and accessible lottery system.</p>
