@@ -45,9 +45,10 @@ Welcome to the Event Lottery System Application wiki! This mobile application is
 
 # Meetings
 [Meeting 1](https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-1-%E2%80%90-October-10,-2024)
+[Meeting 2](https://github.com/CMPUT301F24nocode/LuckyYou/wiki/Meeting-Minutes-1-%E2%80%90-October-10,-2024)
 
 <!-- Add your meeting details here -->
 
 ## Project Milestones
-- [Team Members](https://github.com/CMPUT301F24nocode/nocode-events/tree/main/doc)
+- [Team Members](https://github.com/CMPUT301F24nocode/LuckyYou/tree/main/doc)
 - [Product Backlog](https://github.com/orgs/CMPUT301F24nocode/projects/2)
