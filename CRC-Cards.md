@@ -242,37 +242,6 @@
 
 
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Facility CRC Cards</title>
-    <style>
-        h2 {
-            color: #333;
-            font-size: 26px;
-        }
-        h3 {
-            color: #555;
-            font-size: 22px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-        }
-        th, td {
-            border: 1px solid #000;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
-</head>
-<body>
 
 <h2>Facility CRC Cards</h2>
 
@@ -417,5 +386,99 @@
         </td>
     </tr>
 </table>
+
+
+<!DOCTYPE html>
+
+<h2>Notification CRC Cards</h2>
+
+<h3>Notification</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Manage notification details:
+            <ul>
+                <li><code>getSendTo()</code> - Retrieve the recipient of the notification.</li>
+                <li><code>getContent()</code> - Retrieve the content of the notification.</li>
+                <li><code>getTimeSent()</code> - Retrieve the time the notification was sent.</li>
+                <li><code>isOrganiser()</code> - Check if the notification is for organisers.</li>
+                <li><code>isAdmin()</code> - Check if the notification is for admins.</li>
+            </ul>
+        </td>
+        <td>None</td>
+    </tr>
+</table>
+
+<h3>NotificationActivity</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Display notifications in a RecyclerView:
+            <ul>
+                <li><code>onCreate()</code> - Initialize the activity, set up RecyclerView, and load notifications.</li>
+                <li><code>loadNotifications(userId)</code> - Retrieve notifications for the specified user from Firestore and update the RecyclerView.</li>
+                <li><code>mapToNotification(notifData, isAdmin, isOrganiser)</code> - Convert Firestore data to <code>Notification</code> objects.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FirebaseFirestore</li>
+                <li>Notification</li>
+                <li>NotificationAdapter</li>
+                <li>topBarUtils</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h3>NotificationAdapter</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Bind notification data to RecyclerView:
+            <ul>
+                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate the layout for each notification item.</li>
+                <li><code>onBindViewHolder(holder, position)</code> - Bind notification data to the views in each item.</li>
+                <li><code>getItemCount()</code> - Return the total count of notifications.</li>
+            </ul>
+        </td>
+        <td>RecyclerView</td>
+    </tr>
+</table>
+
+<h3>NotificationService</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Send notifications and update Firestore:
+            <ul>
+                <li><code>sendNotification(notification)</code> - Send a notification by storing it in Firestore, adding it to the organiser or admin notification array based on flags.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FirebaseFirestore</li>
+                <li>Notification</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
