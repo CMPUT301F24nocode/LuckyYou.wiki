@@ -1,5 +1,25 @@
 <!DOCTYPE html>
-
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event CRC Cards</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
 
 <h2>Event</h2>
 <table>
@@ -88,6 +108,68 @@
             </ul>
         </td>
         <td>CreateEventActivity</td>
+    </tr>
+    <!-- New CRC Cards -->
+    <tr>
+        <td>EventLandingPageOrganizerActivity</td>
+        <td>
+            <ul>
+                <li>Display event details for the organizer, including name, details, rules, deadline, and price.</li>
+                <li>Allow organizer to navigate to QR code generation page and view entrant list.</li>
+                <li>Load event image and handle back navigation.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>QrOrganiserActivity</li>
+                <li>EntrantListActivity</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td>EventLandingPageUserActivity</td>
+        <td>
+            <ul>
+                <li>Display event details for the user, including name, description, rules, deadline, and price.</li>
+                <li>Enable user to join or leave the event.</li>
+                <li>Load event image and handle back navigation.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FirebaseFirestore</li>
+                <li>Event</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td>EventListAdapter</td>
+        <td>
+            <ul>
+                <li>Bind and display a list of events in the RecyclerView.</li>
+                <li>Open appropriate landing page (organizer or user) based on event owner.</li>
+                <li>Load event image and handle click events.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>EventLandingPageOrganizerActivity</li>
+                <li>EventLandingPageUserActivity</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td>EventStatusFragment</td>
+        <td>
+            <ul>
+                <li>Display a list of events and their statuses within a fragment using a RecyclerView.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>EventStatusAdapter</li>
+            </ul>
+        </td>
     </tr>
 </table>
 
