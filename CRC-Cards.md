@@ -240,5 +240,158 @@
     </tr>
 </table>
 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility CRC Cards</title>
+    <style>
+        h2 {
+            color: #333;
+            font-size: 26px;
+        }
+        h3 {
+            color: #555;
+            font-size: 22px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Facility CRC Cards</h2>
+
+<h3>Facility</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Manage facility details:
+            <ul>
+                <li><code>getName()</code> - Retrieve the facility name.</li>
+                <li><code>getDescription()</code> - Retrieve the facility description.</li>
+                <li><code>getImageUri()</code> - Retrieve the URI for the facility image.</li>
+            </ul>
+        </td>
+        <td>None</td>
+    </tr>
+</table>
+
+<h3>FacilityAdapter</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Bind facility data to RecyclerView and handle item clicks:
+            <ul>
+                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate the view for each facility item in the RecyclerView.</li>
+                <li><code>onBindViewHolder(holder, position)</code> - Bind facility data to each item in the RecyclerView.</li>
+                <li><code>getItemCount()</code> - Return the total count of facilities in the list.</li>
+                <li><code>setOnClickListener()</code> - Handle click events to navigate to <code>FacilityLandingPageActivity</code>.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>Facility</li>
+                <li>FacilityLandingPageActivity</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h3>FacilityCreateEditActivity</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Provide UI for creating or editing a facility:
+            <ul>
+                <li><code>onCreate()</code> - Initialize input fields for facility name, description, and image selection.</li>
+                <li><code>onActivityResult(requestCode, resultCode, data)</code> - Handle image selection from gallery.</li>
+                <li><code>saveFacility()</code> - Validate and save facility details, returning to <code>FacilityListActivity</code> upon success.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FacilityListActivity</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h3>FacilityLandingPageActivity</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Display facility details and related events:
+            <ul>
+                <li><code>onCreate()</code> - Set up facility details such as name, description, and image.</li>
+                <li><code>loadEventsForFacility(facilityName)</code> - Fetch and display events related to the facility.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FirebaseFirestore</li>
+                <li>Event</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h3>FacilityListActivity</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Manage the list of facilities and provide navigation:
+            <ul>
+                <li><code>onCreate()</code> - Set up RecyclerView with facility list and adapter.</li>
+                <li><code>fetchFacilities()</code> - Fetch facilities from Firebase using <code>FacilityController</code>.</li>
+                <li><code>onActivityResult(requestCode, resultCode, data)</code> - Handle facility creation result and update the list.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>Facility</li>
+                <li>FacilityAdapter</li>
+                <li>FacilityController</li>
+                <li>FacilityCreateEditActivity</li>
+                <li>MainActivity</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>
