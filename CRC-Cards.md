@@ -393,5 +393,29 @@
     </tr>
 </table>
 
+<h3>FacilityController</h3>
+<table>
+    <tr>
+        <th>Responsibility</th>
+        <th>Collaborators</th>
+    </tr>
+    <tr>
+        <td>
+            Manage facilities in Firestore:
+            <ul>
+                <li><code>createFacility(name, description, imageUri, callback)</code> - Create a new facility and store it in Firestore.</li>
+                <li><code>addFacilityToFirestore(facility, callback)</code> - Add facility to Firestore and update the local list.</li>
+                <li><code>fetchFacilities(callback)</code> - Fetch facility data from Firestore and update the local list.</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>FirebaseFirestore</li>
+                <li>Facility</li>
+                <li>FacilityCallback</li>
+            </ul>
+        </td>
+    </tr>
+</table>
 </body>
 </html>
