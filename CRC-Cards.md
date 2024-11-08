@@ -30,6 +30,114 @@
   </tr>
 </table>
 
+<h3>AdminFacilityListActivity</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays the facility list view for admins, allowing them to browse facilities.</td>
+    <td>topBarUtils</td>
+  </tr>
+  <tr>
+    <td>Sets up the top bar with a title "Browse Facilities" and hides additional settings.</td>
+    <td>topBarUtils</td>
+  </tr>
+</table>
+
+<h3>AdminImageListActivity</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays the image list view for admins, allowing them to browse images.</td>
+    <td>topBarUtils</td>
+  </tr>
+  <tr>
+    <td>Sets up the top bar with a title "Browse Images" and hides additional settings.</td>
+    <td>topBarUtils</td>
+  </tr>
+</table>
+
+<h3>AdminProfileListActivity</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays the profile list view for admins, allowing them to browse profiles.</td>
+    <td>topBarUtils</td>
+  </tr>
+  <tr>
+    <td>Sets up the top bar with a title "Browse Profiles" and hides additional settings.</td>
+    <td>topBarUtils</td>
+  </tr>
+</table>
+
+<h3>AvailableEventsFragment</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays available events in a RecyclerView within a fragment view.</td>
+    <td>AvailableEventsAdapter</td>
+  </tr>
+  <tr>
+    <td>Fetches events from Firebase Firestore and updates the list.</td>
+    <td>EventController</td>
+  </tr>
+  <tr>
+    <td>Handles event creation activity and processes its result to update the event list.</td>
+    <td>CreateEventActivity</td>
+  </tr>
+</table>
+
+<h3>EntrantListActivity</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays entrant list for a specific event, with filtering options.</td>
+    <td>EntrantListAdapter</td>
+  </tr>
+  <tr>
+    <td>Fetches and filters entrants based on criteria (e.g., Attendees, Declined).</td>
+    <td>FirebaseFirestore</td>
+  </tr>
+  <tr>
+    <td>Sets up the top bar with the title "Entrant List."</td>
+    <td>topBarUtils</td>
+  </tr>
+</table>
+
+<h3>EntrantListAdapter</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays a list of entrants in a RecyclerView.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Binds entrant data to views and handles actions like sending notifications and canceling entrants.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Updates the entrant list and notifies the adapter of data changes.</td>
+    <td></td>
+  </tr>
+</table>
+
 <h3>AvailableEventsAdapter</h3>
 <table>
   <tr>
@@ -437,5 +545,6 @@
     <td></td>
   </tr>
 </table>
+
 
 
