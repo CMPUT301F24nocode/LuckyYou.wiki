@@ -30,6 +30,30 @@
   </tr>
 </table>
 
+<h3>AvailableEventsAdapter</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Adapter for displaying available events in a RecyclerView.</td>
+    <td>Event</td>
+  </tr>
+  <tr>
+    <td>Binds event data to views in the RecyclerView.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Handles user interactions by setting click listeners to navigate to <code>EventLandingPageUserActivity</code>.</td>
+    <td>EventLandingPageUserActivity</td>
+  </tr>
+  <tr>
+    <td>Updates the event list and notifies the adapter of data changes.</td>
+    <td></td>
+  </tr>
+</table>
+
 <h3>Event</h3>
 <table>
   <tr>
@@ -57,7 +81,7 @@
     <td>Event, EventStatusAdapter</td>
   </tr>
   <tr>
-    <td>Coordinates interactions between the Event model and view components like EventLandingPageOrganizerActivity.</td>
+    <td>Coordinates interactions between the <code>Event</code> model and view components like <code>EventLandingPageOrganizerActivity</code>.</td>
     <td>EventLandingPageOrganizerActivity</td>
   </tr>
 </table>
@@ -69,7 +93,7 @@
     <th>Collaborators</th>
   </tr>
   <tr>
-    <td>Handles event pages within a ViewPager, enabling swiping between different events.</td>
+    <td>Handles event pages within a <code>ViewPager</code>, enabling swiping between different events.</td>
     <td>Event</td>
   </tr>
   <tr>
@@ -105,7 +129,7 @@
     <td>EventController</td>
   </tr>
   <tr>
-    <td>Validates user inputs and sends data to EventController for backend event creation.</td>
+    <td>Validates user inputs and sends data to <code>EventController</code> for backend event creation.</td>
     <td></td>
   </tr>
 </table>
@@ -121,7 +145,7 @@
     <td>CreateEventActivity</td>
   </tr>
   <tr>
-    <td>Collects optional settings and passes them to CreateEventActivity for event creation.</td>
+    <td>Collects optional settings and passes them to <code>CreateEventActivity</code> for event creation.</td>
     <td></td>
   </tr>
 </table>
@@ -233,7 +257,7 @@
     <td>FacilityController, Facility</td>
   </tr>
   <tr>
-    <td>Validates inputs and sends data to FacilityController to save or update facility data.</td>
+    <td>Validates inputs and sends data to <code>FacilityController</code> to save or update facility data.</td>
     <td></td>
   </tr>
 </table>
@@ -349,3 +373,4 @@
     <td></td>
   </tr>
 </table>
+
