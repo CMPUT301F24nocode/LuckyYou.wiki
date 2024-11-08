@@ -1,484 +1,319 @@
-<!DOCTYPE html>
-<h2>Event CRC Cards</h2>
-
 <h3>Event</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage event details:
-            <ul>
-                <li><code>setEventID(eventID)</code> - Set the unique identifier for the event.</li>
-                <li><code>setOwner(owner)</code> - Set the event organizer's identifier.</li>
-                <li><code>getName()</code> - Retrieve the event name.</li>
-                <li><code>getDetail()</code> - Retrieve the event description.</li>
-                <li><code>getRules()</code> - Retrieve the rules for the event.</li>
-                <li><code>getDeadline()</code> - Retrieve the event deadline.</li>
-                <li><code>getStartDate()</code> - Retrieve the event start date.</li>
-                <li><code>getTicketPrice()</code> - Retrieve the event's ticket price.</li>
-                <li><code>getImageUri()</code> - Retrieve the URI for the event image.</li>
-            </ul>
-        </td>
-        <td>None</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Stores attributes of an event, including name, deadline, ticket price, rules, and attendee information.</td>
+    <td>EventController</td>
+  </tr>
+  <tr>
+    <td>Provides getter and setter methods for accessing and modifying event data.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>EventController</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Interact with Firestore for event management:
-            <ul>
-                <li><code>createEvent(eventData, callback)</code> - Add a new event to Firestore with specified details.</li>
-                <li><code>updateEventImage(eventID, newImageUri, callback)</code> - Update the image associated with an event.</li>
-                <li><code>fetchEvents(callback)</code> - Retrieve a list of events from Firestore.</li>
-                <li><code>checkAndAddEntrant(eventId, entrantData, callback)</code> - Check entrant limits and add new entrants to an event.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Event</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Manages the business logic for event-related operations (create, update, delete).</td>
+    <td>Event, EventStatusAdapter</td>
+  </tr>
+  <tr>
+    <td>Coordinates interactions between the Event model and view components like EventLandingPageOrganizerActivity.</td>
+    <td>EventLandingPageOrganizerActivity</td>
+  </tr>
 </table>
 
 <h3>EventsPagerAdapter</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage fragment pages:
-            <ul>
-                <li><code>createFragment(position)</code> - Create and return a fragment for the specified page.</li>
-                <li><code>getItemCount()</code> - Return the total number of pages in the adapter.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>AvailableEventsFragment</li>
-                <li>EventStatusFragment</li>
-                <li>YourEventsFragment</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Handles event pages within a ViewPager, enabling swiping between different events.</td>
+    <td>Event</td>
+  </tr>
+  <tr>
+    <td>Configures and binds views for each event page, optimizing performance.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>EventStatusAdapter</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Bind event status data to the RecyclerView:
-            <ul>
-                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate the view for each item in the RecyclerView.</li>
-                <li><code>onBindViewHolder(holder, position)</code> - Bind event data to each item in the RecyclerView.</li>
-                <li><code>getItemCount()</code> - Return the total count of events in the list.</li>
-            </ul>
-        </td>
-        <td>RecyclerView</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Adapter for displaying event status information in a RecyclerView.</td>
+    <td>Event, EventStatusFragment</td>
+  </tr>
+  <tr>
+    <td>Manages data binding and view recycling for optimized performance.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>CreateEventActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Collect event details from user input:
-            <ul>
-                <li><code>onCreate()</code> - Initialize the view and capture input fields for event creation.</li>
-                <li><code>loadFacilities()</code> - Retrieve and populate facilities list from Firestore.</li>
-            </ul>
-            Navigate to next steps in event creation:
-            <ul>
-                <li><code>selectImage()</code> - Open gallery to select an image for the event.</li>
-                <li><code>proceedToEventOptions()</code> - Pass event data to the next activity for more options.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>MainActivity</li>
-                <li>CreateEventOptionsActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Provides a user interface for creating a new event, collecting inputs like name, details, rules, and deadlines.</td>
+    <td>EventController</td>
+  </tr>
+  <tr>
+    <td>Validates user inputs and sends data to EventController for backend event creation.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>CreateEventOptionsActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Capture additional event options:
-            <ul>
-                <li><code>onCreate()</code> - Initialize input fields for setting options like deadline, attendees, and notifications.</li>
-                <li><code>isValidDate(date)</code> - Validate that date input matches the required format.</li>
-            </ul>
-        </td>
-        <td>CreateEventActivity</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Provides additional customization options for event creation, such as enabling geolocation and notifications.</td>
+    <td>CreateEventActivity</td>
+  </tr>
+  <tr>
+    <td>Collects optional settings and passes them to CreateEventActivity for event creation.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>EventLandingPageOrganizerActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Display organizer-specific event details:
-            <ul>
-                <li><code>displayEventDetails()</code> - Show event name, details, rules, deadline, and price.</li>
-            </ul>
-            Enable event management for organizers:
-            <ul>
-                <li><code>generateQrCode()</code> - Navigate to QR code generation page with event details.</li>
-                <li><code>viewEntrantList()</code> - Open entrant list for the event.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>QrOrganiserActivity</li>
-                <li>EntrantListActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays detailed information about an event for organizers, offering tools like QR code generation.</td>
+    <td>Event, QrOrganiserActivity</td>
+  </tr>
+  <tr>
+    <td>Manages user interactions related to event management.</td>
+    <td>EntrantListActivity</td>
+  </tr>
 </table>
 
 <h3>EventLandingPageUserActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Display user-specific event details:
-            <ul>
-                <li><code>displayEventDetails()</code> - Show event name, description, rules, deadline, and price.</li>
-            </ul>
-            Enable user to join or leave event:
-            <ul>
-                <li><code>joinEvent(userID)</code> - Add the user to the event's entrant list.</li>
-                <li><code>leaveEvent(userID)</code> - Remove the user from the event's entrant list after confirmation.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Event</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays event details for users and provides options to join or leave an event.</td>
+    <td>Event, Firebase Firestore</td>
+  </tr>
+  <tr>
+    <td>Updates Firebase Firestore with user actions like joining or leaving an event.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>EventListAdapter</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Bind and display a list of events in a RecyclerView:
-            <ul>
-                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate event list item view.</li>
-                <li><code>onBindViewHolder(holder, position)</code> - Bind event data to each list item.</li>
-                <li><code>getItemCount()</code> - Return the count of events in the list.</li>
-            </ul>
-            Handle event item click:
-            <ul>
-                <li><code>openEventDetails(event)</code> - Open the appropriate event landing page based on event ownership.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>EventLandingPageOrganizerActivity</li>
-                <li>EventLandingPageUserActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays a list of events in a RecyclerView on the home screen.</td>
+    <td>Event</td>
+  </tr>
+  <tr>
+    <td>Binds event data to list items and handles navigation to event details.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>EventStatusFragment</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Display event statuses in a fragment:
-            <ul>
-                <li><code>getEventStatusList()</code> - Retrieve and populate a list of event statuses for display.</li>
-            </ul>
-        </td>
-        <td>EventStatusAdapter</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays a list of event statuses in a RecyclerView within a fragment view.</td>
+    <td>EventStatusAdapter</td>
+  </tr>
+  <tr>
+    <td>Configures layout and populates the list with event statuses.</td>
+    <td></td>
+  </tr>
 </table>
-
-
-
-
-<h2>Facility CRC Cards</h2>
 
 <h3>Facility</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage facility details:
-            <ul>
-                <li><code>getName()</code> - Retrieve the facility name.</li>
-                <li><code>getDescription()</code> - Retrieve the facility description.</li>
-                <li><code>getImageUri()</code> - Retrieve the URI for the facility image.</li>
-            </ul>
-        </td>
-        <td>None</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Stores attributes of a facility, including name, description, and image URI.</td>
+    <td>FacilityController</td>
+  </tr>
+  <tr>
+    <td>Provides methods for accessing and modifying facility information.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>FacilityAdapter</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Bind facility data to RecyclerView and handle item clicks:
-            <ul>
-                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate the view for each facility item in the RecyclerView.</li>
-                <li><code>onBindViewHolder(holder, position)</code> - Bind facility data to each item in the RecyclerView.</li>
-                <li><code>getItemCount()</code> - Return the total count of facilities in the list.</li>
-                <li><code>setOnClickListener()</code> - Handle click events to navigate to <code>FacilityLandingPageActivity</code>.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>Facility</li>
-                <li>FacilityLandingPageActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays facilities in a RecyclerView.</td>
+    <td>Facility</td>
+  </tr>
+  <tr>
+    <td>Binds facility data to views and handles view recycling for performance optimization.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>FacilityCreateEditActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Provide UI for creating or editing a facility:
-            <ul>
-                <li><code>onCreate()</code> - Initialize input fields for facility name, description, and image selection.</li>
-                <li><code>onActivityResult(requestCode, resultCode, data)</code> - Handle image selection from gallery.</li>
-                <li><code>saveFacility()</code> - Validate and save facility details, returning to <code>FacilityListActivity</code> upon success.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FacilityListActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Provides a user interface for creating or editing facility details.</td>
+    <td>FacilityController, Facility</td>
+  </tr>
+  <tr>
+    <td>Validates inputs and sends data to FacilityController to save or update facility data.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>FacilityLandingPageActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Display facility details and related events:
-            <ul>
-                <li><code>onCreate()</code> - Set up facility details such as name, description, and image.</li>
-                <li><code>loadEventsForFacility(facilityName)</code> - Fetch and display events related to the facility.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Event</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays facility details such as name, description, and image.</td>
+    <td>Facility, FacilityController</td>
+  </tr>
+  <tr>
+    <td>Manages user interactions and offers options to edit or delete the facility.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>FacilityListActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage the list of facilities and provide navigation:
-            <ul>
-                <li><code>onCreate()</code> - Set up RecyclerView with facility list and adapter.</li>
-                <li><code>fetchFacilities()</code> - Fetch facilities from Firebase using <code>FacilityController</code>.</li>
-                <li><code>onActivityResult(requestCode, resultCode, data)</code> - Handle facility creation result and update the list.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>Facility</li>
-                <li>FacilityAdapter</li>
-                <li>FacilityController</li>
-                <li>FacilityCreateEditActivity</li>
-                <li>MainActivity</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays a list of facilities, allowing users to browse through available options.</td>
+    <td>FacilityController, Facility, FacilityAdapter</td>
+  </tr>
+  <tr>
+    <td>Provides options to create a new facility and refreshes the list when facilities are added or updated.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>FacilityController</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage facilities in Firestore:
-            <ul>
-                <li><code>createFacility(name, description, imageUri, callback)</code> - Create a new facility and store it in Firestore.</li>
-                <li><code>addFacilityToFirestore(facility, callback)</code> - Add facility to Firestore and update the local list.</li>
-                <li><code>fetchFacilities(callback)</code> - Fetch facility data from Firestore and update the local list.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Facility</li>
-                <li>FacilityCallback</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Manages facility-related operations such as creation, fetching, and storage in Firebase Firestore.</td>
+    <td>FacilityDB, FacilityListActivity</td>
+  </tr>
+  <tr>
+    <td>Provides methods for backend operations and callbacks to update the UI with facility data.</td>
+    <td></td>
+  </tr>
 </table>
-
-
-<!DOCTYPE html>
-
-<h2>Notification CRC Cards</h2>
 
 <h3>Notification</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Manage notification details:
-            <ul>
-                <li><code>getSendTo()</code> - Retrieve the recipient of the notification.</li>
-                <li><code>getContent()</code> - Retrieve the content of the notification.</li>
-                <li><code>getTimeSent()</code> - Retrieve the time the notification was sent.</li>
-                <li><code>isOrganiser()</code> - Check if the notification is for organisers.</li>
-                <li><code>isAdmin()</code> - Check if the notification is for admins.</li>
-            </ul>
-        </td>
-        <td>None</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Represents a notification with attributes like recipient, content, time sent, and role flags (e.g., admin or organizer).</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Provides methods for accessing notification details and checking recipient roles.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>NotificationActivity</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Display notifications in a RecyclerView:
-            <ul>
-                <li><code>onCreate()</code> - Initialize the activity, set up RecyclerView, and load notifications.</li>
-                <li><code>loadNotifications(userId)</code> - Retrieve notifications for the specified user from Firestore and update the RecyclerView.</li>
-                <li><code>mapToNotification(notifData, isAdmin, isOrganiser)</code> - Convert Firestore data to <code>Notification</code> objects.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Notification</li>
-                <li>NotificationAdapter</li>
-                <li>topBarUtils</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Displays notifications in a RecyclerView by loading them from Firebase Firestore for a specific user.</td>
+    <td>NotificationService, NotificationAdapter</td>
+  </tr>
+  <tr>
+    <td>Filters notifications based on user roles and organizes them in a structured view.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>NotificationAdapter</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Bind notification data to RecyclerView:
-            <ul>
-                <li><code>onCreateViewHolder(parent, viewType)</code> - Inflate the layout for each notification item.</li>
-                <li><code>onBindViewHolder(holder, position)</code> - Bind notification data to the views in each item.</li>
-                <li><code>getItemCount()</code> - Return the total count of notifications.</li>
-            </ul>
-        </td>
-        <td>RecyclerView</td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Binds notification data to views in a RecyclerView.</td>
+    <td>Notification</td>
+  </tr>
+  <tr>
+    <td>Manages view recycling and updates for efficient display of notifications.</td>
+    <td></td>
+  </tr>
 </table>
 
 <h3>NotificationService</h3>
 <table>
-    <tr>
-        <th>Responsibility</th>
-        <th>Collaborators</th>
-    </tr>
-    <tr>
-        <td>
-            Send notifications and update Firestore:
-            <ul>
-                <li><code>sendNotification(notification)</code> - Send a notification by storing it in Firestore, adding it to the organiser or admin notification array based on flags.</li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li>FirebaseFirestore</li>
-                <li>Notification</li>
-            </ul>
-        </td>
-    </tr>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Sends and stores notifications in Firebase Firestore, categorizing them by role (admin or organizer).</td>
+    <td>Notification, Firebase Firestore</td>
+  </tr>
+  <tr>
+    <td>Manages adding notifications to the appropriate collections in Firestore.</td>
+    <td></td>
+  </tr>
 </table>
-
-</body>
-</html>
