@@ -54,6 +54,70 @@
   </tr>
 </table>
 
+<h3>EntrantListController</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Initializes connection with Firebase Firestore to manage entrant lists.</td>
+    <td>FirebaseFirestore</td>
+  </tr>
+  <tr>
+    <td>Adds an entrant list field for an event with empty lists for each category (e.g., Attendees, Unlucky, Declined).</td>
+    <td>FirebaseFirestore</td>
+  </tr>
+  <tr>
+    <td>Updates the entrant list in Firestore for a specific event using merge options.</td>
+    <td>FirebaseFirestore</td>
+  </tr>
+</table>
+
+<h3>topBarUtils</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Provides a utility method to set up the top bar with a title and button visibility.</td>
+    <td>Activity</td>
+  </tr>
+  <tr>
+    <td>Sets the banner text and manages visibility of the "more" button.</td>
+    <td>TextView, ImageButton</td>
+  </tr>
+  <tr>
+    <td>Sets up a back button to navigate back when clicked, if the activity is an instance of AppCompatActivity.</td>
+    <td>AppCompatActivity</td>
+  </tr>
+</table>
+
+<h3>YourEventsAdapter</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Adapter for displaying "Your Events" in a RecyclerView.</td>
+    <td>Event</td>
+  </tr>
+  <tr>
+    <td>Binds event data to views in the RecyclerView.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Handles user interactions by setting click listeners to navigate to <code>EventLandingPageOrganizerActivity</code>.</td>
+    <td>EventLandingPageOrganizerActivity</td>
+  </tr>
+  <tr>
+    <td>Updates the event list and notifies the adapter of data changes.</td>
+    <td></td>
+  </tr>
+</table>
+
 <h3>Event</h3>
 <table>
   <tr>
@@ -373,4 +437,5 @@
     <td></td>
   </tr>
 </table>
+
 
