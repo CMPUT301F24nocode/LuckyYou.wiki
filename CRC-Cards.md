@@ -1,3 +1,35 @@
+<h3>MainActivity</h3>
+<table>
+  <tr>
+    <th>Responsibilities</th>
+    <th>Collaborators</th>
+  </tr>
+  <tr>
+    <td>Initializes the main view for the home screen with layout elements like <code>DrawerLayout</code>, <code>ViewPager2</code>, <code>TabLayout</code>, and navigation items.</td>
+    <td>ViewPager2, TabLayout, DrawerLayout, NavigationView</td>
+  </tr>
+  <tr>
+    <td>Handles navigation to other activities based on user interactions (e.g., profile, facilities, notifications).</td>
+    <td>ProfileActivity, FacilityListActivity, NotificationActivity, AdminProfileListActivity, AdminImageListActivity, AdminFacilityListActivity</td>
+  </tr>
+  <tr>
+    <td>Sets up <code>EventsPagerAdapter</code> for managing event-related tabs (Available Events, Event Status, Your Events) in the <code>ViewPager2</code>.</td>
+    <td>EventsPagerAdapter, TabLayoutMediator, AvailableEventsFragment</td>
+  </tr>
+  <tr>
+    <td>Launches <code>CreateEventActivity</code> when the floating action button is clicked and processes results from it.</td>
+    <td>CreateEventActivity</td>
+  </tr>
+  <tr>
+    <td>Opens the navigation drawer when the profile picture is clicked, toggling visibility.</td>
+    <td>DrawerLayout</td>
+  </tr>
+  <tr>
+    <td>Launches the notification screen when the notification bell icon is clicked.</td>
+    <td>NotificationActivity</td>
+  </tr>
+</table>
+
 <h3>Event</h3>
 <table>
   <tr>
