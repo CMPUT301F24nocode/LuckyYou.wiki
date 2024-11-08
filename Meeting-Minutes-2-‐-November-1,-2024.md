@@ -1,6 +1,6 @@
 ## Takeaways
 
-- **Attendees**: Aryan, Kaustav, Rik, Prabhjot, Kanishk, Fuad
+- **Attendees**: Aryan, Kaustav, Prabhjot, Kanishk, Fuad
 - **Purpose**: To review progress on modules, initiate Project Part 3, update the Project Backlog, and ensure project goals align with the submission deadline.
 
 ### Module Responsibilities
