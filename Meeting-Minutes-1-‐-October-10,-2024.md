@@ -1,7 +1,6 @@
 ## Takeaways
 
 - **Attendees**: Aryan, Kaustav, Rik, Prabhjot, Kanishk, Fuad
-- **Date**: [Enter Date of Meeting]
 - **Purpose**: To finalize the product backlog, assign tasks for Project Part 2, and ensure all members are set up with the GitHub repository.
 
 ### Product Backlog
