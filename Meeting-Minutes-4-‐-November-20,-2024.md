@@ -4,7 +4,7 @@
 
 ## Takeaways
 
-- **Attendees**: Aryan, Kaustav, Prabhjot, Kanishk, Fuad, Rik  
+- **Attendees**: Kaustav, Rik, Prabhjot, Kanishk, Fuad, Aryan
 - **Absent**: None  
 - **Purpose**: Review halfway checkpoint progress, address challenges, incorporate TA feedback, and align project goals for submission.
 
@@ -62,12 +62,21 @@
 
 ## Sprint Planning and Reviews
 
+### Work Completed in Sprint
+1. Worked on rest of the **EntrantList** (Selected List, Cancelled List, and Attendee List) - Fuad and Rik  
+2. Completed rest of the **User part of the user stories** - Prabhjot  
+3. Developed and tested **Notifications** - Rik  
+4. Implemented functionality for **Uploading and updating event posters** - Kanishk  
+5. Integrated **SwipeRefreshLayout** into necessary classes - Fuad  
+6. Fixed multiple bugs across modules - Fuad, Rik, Kanishk, Prabhjot  
+
 ### Issues
 - Sprint plans are cursory or absent.  
 - Demo preparation was insufficient, with only 14 stories successfully demonstrated.
 
 ### Actions
 - Develop detailed sprint plans and review them regularly.  
+- Include the completed work in the next sprint retrospective for acknowledgment and validation.  
 - Rehearse demos to ensure smooth and comprehensive presentations.
 
 ---
