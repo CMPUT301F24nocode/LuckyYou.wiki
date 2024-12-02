@@ -162,7 +162,12 @@
 ### UserUtils
 | **Responsibilities** | **Collaborators** |
 |-----------------------|-------------------|
-| Provides utility methods for user-specific operations, such as retrieving the device ID. | Settings |
+| Provides utility methods for user-specific operations, such as retrieving the device ID. | Settings ||
+
+
+
+
+
 
 
 
