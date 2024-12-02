@@ -86,7 +86,7 @@
 
 6. **Bug Fixes Across Modules**:  
    - Addressed several critical and minor bugs identified during user story testing.  
-   - Contributions made by Fuad, Rik, Kanishk, Prabhjot, and Kaustav, ensuring smoother functionality.  
+   - Contributions made by Fuad, Rik, Kanishk, Prabhjot ensuring smoother functionality.  
 
 ### Sprint Issues
 - **Planning**: Sprint plans were cursory, lacking clarity on individual responsibilities and timelines.  
