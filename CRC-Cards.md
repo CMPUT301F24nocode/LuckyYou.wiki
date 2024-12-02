@@ -180,11 +180,11 @@
 | Provides a detailed view of an event for admin users. | Event |
 | Allows admin users to edit event details and manage entrants. | DBUtils |
 
-### AdminPageListActivity
+### AdminImageListActivity
 | **Responsibilities** | **Collaborators** |
 |-----------------------|-------------------|
-| Displays a list of pages or sections for admin users. | |
-| Allows admin users to navigate to different admin functionalities. | |
+| Displays a list of images for admin users. | |
+| Allows admin users to view and manage images. | |
 
 ### AdminProfileListActivity
 | **Responsibilities** | **Collaborators** |
@@ -342,7 +342,19 @@
 | Displays a list of events created by the user. | YourEventsAdapter |
 | Allows users to view and manage their events. | |
 
+---
 
+### ApiClient
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages API client setup for network requests. | Retrofit |
+| Provides a Retrofit instance for making HTTP requests. | |
+
+### MainActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| The main entry point of the application. | |
+| Initializes the application and handles navigation to other activities. | |
 
 
 
