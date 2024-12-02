@@ -1,554 +1,169 @@
-<h1>Project Classes Documentation</h1>
+# CRC Documentation
 
-<h2>View Layer Classes</h2>
+## Controller Package
 
-<h3>LoginActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Initializes Firebase Firestore and checks if a user exists based on device ID.</td>
-    <td>FirebaseFirestore</td>
-  </tr>
-  <tr>
-    <td>Navigates to SignUpActivity if user doesn't exist, otherwise navigates to MainActivity.</td>
-    <td>MainActivity, SignUpActivity</td>
-  </tr>
-</table>
+### AdminEventsAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of admin events in a RecyclerView. | Event |
+| Binds event data to views and handles navigation to `AdminEventOverlayActivity` on click. | AdminEventOverlayActivity |
+| Supports updating the event list dynamically. | |
 
-<h3>ProfileActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays the user's profile information.</td>
-    <td>topBarUtils</td>
-  </tr>
-  <tr>
-    <td>Shows additional settings in a popup dialog when the more button is clicked.</td>
-    <td></td>
-  </tr>
-</table>
+### AvailableEventsAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of available events in a RecyclerView. | Event |
+| Binds event data and handles user interaction, navigating based on role (organizer or user). | EventLandingPageOrganizerActivity, EventLandingPageUserActivity |
+| Updates the list of available events dynamically. | ImageController |
 
-<h3>SignUpActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Provides a form for new users to sign up by inputting information.</td>
-    <td>FirebaseFirestore</td>
-  </tr>
-  <tr>
-    <td>Creates a new user in Firestore using device ID and other input fields.</td>
-    <td>User</td>
-  </tr>
-</table>
+### DBUtils
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages interactions with Firebase Firestore for user and event data operations. | FirebaseFirestore |
+| Supports removing users from event entrant lists and updating their status. | |
+| Fetches and updates user and event details. | User |
 
-<h3>QrOrganiserActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Generates and displays a QR code for an event using event data.</td>
-    <td>topBarUtils, BarcodeEncoder</td>
-  </tr>
-  <tr>
-    <td>Configures the top bar with the title "QR Code" and back button.</td>
-    <td>topBarUtils</td>
-  </tr>
-</table>
+### DeadlineWorker
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Automates the management of entrant statuses when event deadlines pass. | FirebaseFirestore |
+| Moves users from "Selected" to "Cancelled" if the event deadline has passed. | |
 
-<h3>AdminFacilityListActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays the facility list view for admins, allowing them to browse facilities.</td>
-    <td>topBarUtils</td>
-  </tr>
-  <tr>
-    <td>Sets up the top bar with a title "Browse Facilities" and hides additional settings.</td>
-    <td>topBarUtils</td>
-  </tr>
-</table>
+### EntrantListAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of entrants in a RecyclerView. | |
+| Handles actions for sending notifications and canceling entrants. | DBUtils |
 
-<h3>AdminImageListActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays the image list view for admins, allowing them to browse images.</td>
-    <td>topBarUtils</td>
-  </tr>
-  <tr>
-    <td>Sets up the top bar with a title "Browse Images" and hides additional settings.</td>
-    <td>topBarUtils</td>
-  </tr>
-</table>
+### EventController
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages event operations in Firestore, including creation, updating, and fetching. | FirebaseFirestore |
+| Handles entrant list management and event image uploads. | FirebaseStorage |
+| Supports retrieving events related to the current user. | Event |
 
-<h3>AdminProfileListActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays the profile list view for admins, allowing them to browse profiles.</td>
-    <td>topBarUtils</td>
-  </tr>
-  <tr>
-    <td>Sets up the top bar with a title "Browse Profiles" and hides additional settings.</td>
-    <td>topBarUtils</td>
-  </tr>
-</table>
+### EventImageAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of event images in a RecyclerView. | |
+| Handles image deletion from storage and updates the UI dynamically. | ImageController |
 
-<h3>AvailableEventsFragment</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays available events in a RecyclerView within a fragment view.</td>
-    <td>AvailableEventsAdapter</td>
-  </tr>
-  <tr>
-    <td>Fetches events from Firebase Firestore and updates the list.</td>
-    <td>EventController</td>
-  </tr>
-  <tr>
-    <td>Handles event creation activity and processes its result to update the event list.</td>
-    <td>CreateEventActivity</td>
-  </tr>
-</table>
+### EventsPagerAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides fragments for different event views (available, status, and user's events). | AvailableEventsFragment, EventStatusFragment, YourEventsFragment |
 
-<h3>YourEventsFragment</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays "Your Events" in a RecyclerView, showing events the user is part of.</td>
-    <td>EventController, YourEventsAdapter</td>
-  </tr>
-  <tr>
-    <td>Fetches and updates event data from Firebase Firestore.</td>
-    <td>EventController</td>
-  </tr>
-</table>
+### EventStatusAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of event statuses in a RecyclerView. | Event |
+| Determines and displays the current status of events for the user. | ImageController, FirebaseFirestore |
 
-<h2>Adapter Classes</h2>
+### FacilityAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of facilities in a RecyclerView. | Facility |
+| Handles navigation to detailed views of facilities. | FacilityLandingPageActivity |
 
-<h3>AvailableEventsAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Adapter for displaying available events in a RecyclerView.</td>
-    <td>Event</td>
-  </tr>
-  <tr>
-    <td>Binds event data to views in the RecyclerView.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Handles user interactions by setting click listeners to navigate to <code>EventLandingPageUserActivity</code>.</td>
-    <td>EventLandingPageUserActivity</td>
-  </tr>
-  <tr>
-    <td>Updates the event list and notifies the adapter of data changes.</td>
-    <td></td>
-  </tr>
-</table>
+### FacilityController
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages creation, addition, and retrieval of facilities in Firestore. | FirebaseFirestore |
+| Fetches user-specific and all facilities from Firestore. | Facility |
 
-<h3>EntrantListAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays a list of entrants in a RecyclerView.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Binds entrant data to views and handles actions like sending notifications and canceling entrants.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Updates the entrant list and notifies the adapter of data changes.</td>
-    <td></td>
-  </tr>
-</table>
+### ImageController
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Uploads, retrieves, and deletes images in Firebase Storage. | FirebaseStorage |
+| Provides download URLs for event images and placeholders. | |
 
-<h3>YourEventsAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Adapter for displaying "Your Events" in a RecyclerView.</td>
-    <td>Event</td>
-  </tr>
-  <tr>
-    <td>Binds event data to views in the RecyclerView.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Handles user interactions by setting click listeners to navigate to <code>EventLandingPageOrganizerActivity</code>.</td>
-    <td>EventLandingPageOrganizerActivity</td>
-  </tr>
-  <tr>
-    <td>Updates the event list and notifies the adapter of data changes.</td>
-    <td></td>
-  </tr>
-</table>
+### MyFirebaseMessagingService
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Handles Firebase push notifications. | EventLandingPageUserActivity |
+| Displays notifications with event-related details. | NotificationManager |
 
-<h2>Controller Classes</h2>
+### NotificationAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of notifications in a RecyclerView. | Notification |
+| Binds notification data to UI components. | |
 
-<h3>EntrantListController</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Initializes connection with Firebase Firestore to manage entrant lists.</td>
-    <td>FirebaseFirestore</td>
-  </tr>
-  <tr>
-    <td>Adds an entrant list field for an event with empty lists for each category (e.g., Attendees, Unlucky, Declined).</td>
-    <td>FirebaseFirestore</td>
-  </tr>
-  <tr>
-    <td>Updates the entrant list in Firestore for a specific event using merge options.</td>
-    <td>FirebaseFirestore</td>
-  </tr>
-</table>
+### NotificationService
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Sends and stores notifications in Firestore. | FirebaseFirestore |
+| Supports sending push notifications via FCM. | PushNotificationService |
 
-<h3>topBarUtils</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Provides a utility method to set up the top bar with a title and button visibility.</td>
-    <td>Activity</td>
-  </tr>
-  <tr>
-    <td>Sets the banner text and manages visibility of the "more" button.</td>
-    <td>TextView, ImageButton</td>
-  </tr>
-  <tr>
-    <td>Sets up a back button to navigate back when clicked, if the activity is an instance of AppCompatActivity.</td>
-    <td>AppCompatActivity</td>
-  </tr>
-</table>
+### ProfileImageController
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages user profile image operations including upload, retrieval, and deletion. | FirebaseStorage |
+| Loads user profile pictures using Glide. | Glide, DBUtils |
 
-<h3>MainActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Initializes the main view for the home screen with layout elements like <code>DrawerLayout</code>, <code>ViewPager2</code>, <code>TabLayout</code>, and navigation items.</td>
-    <td>ViewPager2, TabLayout, DrawerLayout, NavigationView</td>
-  </tr>
-  <tr>
-    <td>Handles navigation to other activities based on user interactions (e.g., profile, facilities, notifications).</td>
-    <td>ProfileActivity, FacilityListActivity, NotificationActivity, AdminProfileListActivity, AdminImageListActivity, AdminFacilityListActivity</td>
-  </tr>
-  <tr>
-    <td>Sets up <code>EventsPagerAdapter</code> for managing event-related tabs (Available Events, Event Status, Your Events) in the <code>ViewPager2</code>.</td>
-    <td>EventsPagerAdapter, TabLayoutMediator, AvailableEventsFragment</td>
-  </tr>
-  <tr>
-    <td>Launches <code>CreateEventActivity</code> when the floating action button is clicked and processes results from it.</td>
-    <td>CreateEventActivity</td>
-  </tr>
-  <tr>
-    <td>Opens the navigation drawer when the profile picture is clicked, toggling visibility.</td>
-    <td>DrawerLayout</td>
-  </tr>
-  <tr>
-    <td>Launches the notification screen when the notification bell icon is clicked.</td>
-    <td>NotificationActivity</td>
-  </tr>
-</table>
+### qrUtils
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Hashes a Bitmap image to a SHA-256 hash and encodes it in Base64. | |
 
-<h3>Event</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Stores attributes of an event, including name, deadline, ticket price, rules, and attendee information.</td>
-    <td>EventController</td>
-  </tr>
-  <tr>
-    <td>Provides getter and setter methods for accessing and modifying event data.</td>
-    <td></td>
-  </tr>
-</table>
+### SwipeRefreshHelper
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides utility for managing SwipeRefreshLayout refresh actions. | SwipeRefreshLayout |
 
-<h3>EventController</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Manages the business logic for event-related operations (create, update, delete).</td>
-    <td>Event, EventStatusAdapter</td>
-  </tr>
-  <tr>
-    <td>Coordinates interactions between the <code>Event</code> model and view components like <code>EventLandingPageOrganizerActivity</code>.</td>
-    <td>EventLandingPageOrganizerActivity</td>
-  </tr>
-</table>
+### topBarUtils
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Configures the top bar with banner text, back button functionality, and visibility settings. | AppCompatActivity |
 
-<h3>EventsPagerAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Handles event pages within a <code>ViewPager</code>, enabling swiping between different events.</td>
-    <td>Event</td>
-  </tr>
-  <tr>
-    <td>Configures and binds views for each event page, optimizing performance.</td>
-    <td></td>
-  </tr>
-</table>
+### YourEventsAdapter
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of events created by the user in a RecyclerView. | Event |
+| Handles navigation to event details and updates event lists dynamically. | ImageController, EventLandingPageOrganizerActivity |
 
-<h3>EventStatusAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Adapter for displaying event status information in a RecyclerView.</td>
-    <td>Event, EventStatusFragment</td>
-  </tr>
-  <tr>
-    <td>Manages data binding and view recycling for optimized performance.</td>
-    <td></td>
-  </tr>
-</table>
+---
 
-<h3>CreateEventActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Provides a user interface for creating a new event, collecting inputs like name, details, rules, and deadlines.</td>
-    <td>EventController</td>
-  </tr>
-  <tr>
-    <td>Validates user inputs and sends data to <code>EventController</code> for backend event creation.</td>
-    <td></td>
-  </tr>
-</table>
+## Model Package
 
-<h3>CreateEventOptionsActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Provides additional customization options for event creation, such as enabling geolocation and notifications.</td>
-    <td>CreateEventActivity</td>
-  </tr>
-  <tr>
-    <td>Collects optional settings and passes them to <code>CreateEventActivity</code> for event creation.</td>
-    <td></td>
-  </tr>
-</table>
+### Event
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Represents an event with details such as ID, owner, name, description, rules, deadlines, ticket price, image URI, and facility. | |
+| Implements Serializable for ease of object passing between activities. | |
 
-<h3>Facility</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Stores attributes of a facility, including name, description, and image URI.</td>
-    <td>FacilityController</td>
-  </tr>
-  <tr>
-    <td>Provides methods for accessing and modifying facility information.</td>
-    <td></td>
-  </tr>
-</table>
+### Facility
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Represents a facility with attributes such as owner, name, description, and unique ID. | |
 
-<h3>FacilityAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays facilities in a RecyclerView.</td>
-    <td>Facility</td>
-  </tr>
-  <tr>
-    <td>Binds facility data to views and handles view recycling for performance optimization.</td>
-    <td></td>
-  </tr>
-</table>
+### Notification
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Represents a notification with recipient, content, time sent, and flags for organizer or admin roles. | |
+| Automatically generates the current timestamp if not provided. | |
 
-<h3>FacilityCreateEditActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Provides a user interface for creating or editing facility details.</td>
-    <td>FacilityController, Facility</td>
-  </tr>
-  <tr>
-    <td>Validates inputs and sends data to <code>FacilityController</code> to save or update facility data.</td>
-    <td></td>
-  </tr>
-</table>
+### User
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Represents a user with attributes such as name, email, phone number, role (admin or organizer), notification preferences, and device ID. | |
+| Stores notification lists for admins and organizers. | |
 
-<h3>FacilityLandingPageActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays facility details such as name, description, and image.</td>
-    <td>Facility, FacilityController</td>
-  </tr>
-  <tr>
-    <td>Manages user interactions and offers options to edit or delete the facility.</td>
-    <td></td>
-  </tr>
-</table>
+---
 
-<h3>FacilityListActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays a list of facilities, allowing users to browse through available options.</td>
-    <td>FacilityController, Facility, FacilityAdapter</td>
-  </tr>
-  <tr>
-    <td>Provides options to create a new facility and refreshes the list when facilities are added or updated.</td>
-    <td></td>
-  </tr>
-</table>
+## Utils Package
 
-<h3>FacilityController</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Manages facility-related operations such as creation, fetching, and storage in Firebase Firestore.</td>
-    <td>FacilityDB, FacilityListActivity</td>
-  </tr>
-  <tr>
-    <td>Provides methods for backend operations and callbacks to update the UI with facility data.</td>
-    <td></td>
-  </tr>
-</table>
+### ProfilePictureGenerator
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Generates profile pictures with initials and random background colors. | ProfileImageController |
+| Creates a bitmap image with user initials and custom styling. | |
 
-<h3>Notification</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Represents a notification with attributes like recipient, content, time sent, and role flags (e.g., admin or organizer).</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Provides methods for accessing notification details and checking recipient roles.</td>
-    <td></td>
-  </tr>
-</table>
+### UserUtils
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides utility methods for user-specific operations, such as retrieving the device ID. | Settings |
 
-<h3>NotificationActivity</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Displays notifications in a RecyclerView by loading them from Firebase Firestore for a specific user.</td>
-    <td>NotificationService, NotificationAdapter</td>
-  </tr>
-  <tr>
-    <td>Filters notifications based on user roles and organizes them in a structured view.</td>
-    <td></td>
-  </tr>
-</table>
-
-<h3>NotificationAdapter</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Binds notification data to views in a RecyclerView.</td>
-    <td>Notification</td>
-  </tr>
-  <tr>
-    <td>Manages view recycling and updates for efficient display of notifications.</td>
-    <td></td>
-  </tr>
-</table>
-
-<h3>NotificationService</h3>
-<table>
-  <tr>
-    <th>Responsibilities</th>
-    <th>Collaborators</th>
-  </tr>
-  <tr>
-    <td>Sends and stores notifications in Firebase Firestore, categorizing them by role (admin or organizer).</td>
-    <td>Notification, Firebase Firestore</td>
-  </tr>
-  <tr>
-    <td>Manages adding notifications to the appropriate collections in Firestore.</td>
-    <td></td>
-  </tr>
-</table>
 
 
 
