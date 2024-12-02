@@ -168,237 +168,179 @@
 
 ## View Package
 
-/**
- * AdminEventListActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of events for admin users.                | AdminEventsAdapter      |
-| Allows admin users to view and manage events.             |                          |
+### AdminEventListActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of events for admin users. | AdminEventsAdapter |
+| Allows admin users to view and manage events. | |
 
-/**
- * AdminEventOverlayActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a detailed view of an event for admin users.      | Event                   |
+### AdminEventOverlayActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a detailed view of an event for admin users. | Event |
 | Allows admin users to edit event details and manage entrants. | DBUtils |
 
-/**
- * AdminPageListActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of pages or sections for admin users.     |                          |
+### AdminPageListActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of pages or sections for admin users. | |
 | Allows admin users to navigate to different admin functionalities. | |
 
-/**
- * AdminProfileListActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of profiles for admin users.             | AdminProfileOverlayDialog |
-| Allows admin users to view and manage user profiles.      |                          |
+### AdminProfileListActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of profiles for admin users. | AdminProfileOverlayDialog |
+| Allows admin users to view and manage user profiles. | |
 
-/**
- * AdminProfileOverlayDialog
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a detailed view of a user profile for admin users.| User                     |
+### AdminProfileOverlayDialog
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a detailed view of a user profile for admin users. | User |
 | Allows admin users to edit user details and manage notifications. | DBUtils |
 
-/**
- * AvailableEventsFragment
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of available events for users.            | AvailableEventsAdapter  |
-| Allows users to view and join events.                     |                          |
+### AvailableEventsFragment
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of available events for users. | AvailableEventsAdapter |
+| Allows users to view and join events. | |
 
-/**
- * ChooseAttendeeActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Allows organizers to choose attendees for their events.    | EntrantListAdapter      |
-| Manages the selection and notification of attendees.       | DBUtils                 |
+### ChooseAttendeeActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Allows organizers to choose attendees for their events. | EntrantListAdapter |
+| Manages the selection and notification of attendees. | DBUtils |
 
-/**
- * CreateEventActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to create new events.           | EventController         |
-| Allows users to input event details and upload images.    | ImageController         |
+### CreateEventActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to create new events. | EventController |
+| Allows users to input event details and upload images. | ImageController |
 
-/**
- * CreateEventOptionsActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides options for creating a new event.                | CreateEventActivity     |
-| Allows users to choose the type of event to create.        |                          |
+### CreateEventOptionsActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides options for creating a new event. | CreateEventActivity |
+| Allows users to choose the type of event to create. | |
 
-/**
- * EntrantListActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of entrants for an event.                | EntrantListAdapter      |
-| Allows organizers to manage and notify entrants.          | DBUtils                 |
+### EntrantListActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of entrants for an event. | EntrantListAdapter |
+| Allows organizers to manage and notify entrants. | DBUtils |
 
-/**
- * EventEditActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to edit event details.          | EventController         |
-| Allows users to update event information and images.      | ImageController         |
+### EventEditActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to edit event details. | EventController |
+| Allows users to update event information and images. | ImageController |
 
-/**
- * EventLandingPageOrganizerActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays the landing page for an event for organizers.    | Event                   |
+### EventLandingPageOrganizerActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays the landing page for an event for organizers. | Event |
 | Allows organizers to view event details and manage entrants. | DBUtils |
 
-/**
- * EventLandingPageUserActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays the landing page for an event for users.         | Event                   |
-| Allows users to view event details and join events.        | DBUtils                 |
+### EventLandingPageUserActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays the landing page for an event for users. | Event |
+| Allows users to view event details and join events. | DBUtils |
 
-/**
- * EventStatusFragment
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays the status of events for users.                  | EventStatusAdapter      |
+### EventStatusFragment
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays the status of events for users. | EventStatusAdapter |
 | Allows users to view the status of events they have joined. | |
 
-/**
- * FacilityCreateActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to create new facilities.        | FacilityController      |
-| Allows users to input facility details.                   |                          |
+### FacilityCreateActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to create new facilities. | FacilityController |
+| Allows users to input facility details. | |
 
-/**
- * FacilityEditActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to edit facility details.       | FacilityController      |
-| Allows users to update facility information.              |                          |
+### FacilityEditActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to edit facility details. | FacilityController |
+| Allows users to update facility information. | |
 
-/**
- * FacilityLandingPageActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays the landing page for a facility.                 | Facility                |
-| Allows users to view facility details.                    |                          |
+### FacilityLandingPageActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays the landing page for a facility. | Facility |
+| Allows users to view facility details. | |
 
-/**
- * FacilityListActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of facilities.                            | FacilityAdapter         |
-| Allows users to view and manage facilities.               |                          |
+### FacilityListActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of facilities. | FacilityAdapter |
+| Allows users to view and manage facilities. | |
 
-/**
- * LocationActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Manages location-related functionalities.                  |                          |
-| Allows users to select or input location details.         |                          |
+### LocationActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages location-related functionalities. | |
+| Allows users to select or input location details. | |
 
-/**
- * LoginActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to log in.                      | DBUtils                 |
-| Allows users to authenticate and access the application.   |                          |
+### LoginActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to log in. | DBUtils |
+| Allows users to authenticate and access the application. | |
 
-/**
- * NotificationActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of notifications for users.               | NotificationAdapter     |
-| Allows users to view and manage notifications.            |                          |
+### NotificationActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of notifications for users. | NotificationAdapter |
+| Allows users to view and manage notifications. | |
 
-/**
- * ProfileActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays the user's profile information.                   | ProfileImageController  |
-| Allows users to view and edit their profile details.      | DBUtils                 |
+### ProfileActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays the user's profile information. | ProfileImageController |
+| Allows users to view and edit their profile details. | DBUtils |
 
-/**
- * ProfileOverlayActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a detailed view of a user's profile.              | User                    |
-| Allows users to view and edit their profile information.   | DBUtils                 |
+### ProfileOverlayActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a detailed view of a user's profile. | User |
+| Allows users to view and edit their profile information. | DBUtils |
 
-/**
- * QROrganiserActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Manages QR code functionalities for organizers.            | qrUtils                 |
-| Allows organizers to generate and scan QR codes.          |                          |
+### QROrganiserActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages QR code functionalities for organizers. | qrUtils |
+| Allows organizers to generate and scan QR codes. | |
 
-/**
- * QRUserActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Manages QR code functionalities for users.                 | qrUtils                 |
-| Allows users to scan QR codes.                            |                          |
+### QRUserActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Manages QR code functionalities for users. | qrUtils |
+| Allows users to scan QR codes. | |
 
-/**
- * SendNotificationOverlay
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for sending notifications.                 | NotificationService     |
+### SendNotificationOverlay
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for sending notifications. | NotificationService |
 | Allows users to input notification details and send notifications. | |
 
-/**
- * SignUpActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Provides a form for users to sign up.                     | DBUtils                 |
-| Allows users to create a new account.                     |                          |
+### SignUpActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Provides a form for users to sign up. | DBUtils |
+| Allows users to create a new account. | |
 
-/**
- * SplashScreenActivity
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a splash screen when the application starts.     |                          |
+### SplashScreenActivity
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a splash screen when the application starts. | |
 | Provides a loading screen while the application initializes. | |
 
-/**
- * YourEventsFragment
- */
-| **Responsibilities**                                      | **Collaborators**       |
-|------------------------------------------------------------|--------------------------|
-| Displays a list of events created by the user.            | YourEventsAdapter       |
-| Allows users to view and manage their events.             |                          |
+### YourEventsFragment
+| **Responsibilities** | **Collaborators** |
+|-----------------------|-------------------|
+| Displays a list of events created by the user. | YourEventsAdapter |
+| Allows users to view and manage their events. | |
 
 
 
