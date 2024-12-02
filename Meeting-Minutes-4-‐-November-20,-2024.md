@@ -4,7 +4,7 @@
 
 ## Takeaways
 
-- **Attendees**: Kaustav, Rik, Prabhjot, Kanishk, Fuad, Aryan
+- **Attendees**: Kaustav, Rik, Prabhjot, Kanishk, Fuad, Aryan  
 - **Absent**: None  
 - **Purpose**: Review halfway checkpoint progress, address challenges, incorporate TA feedback, and align project goals for submission.
 
@@ -60,29 +60,50 @@
 
 ---
 
-## Sprint Planning and Reviews
+## Sprint Planning
 
-### Work Completed in Sprint
-1. Worked on rest of the **EntrantList** (Selected List, Cancelled List, and Attendee List) - Fuad and Rik  
-2. Completed rest of the **User part of the user stories** - Prabhjot  
-3. Developed and tested **Notifications** - Rik  
-4. Implemented functionality for **Uploading and updating event posters** - Kanishk  
-5. Integrated **SwipeRefreshLayout** into necessary classes - Fuad  
-6. Fixed multiple bugs across modules - Fuad, Rik, Kanishk, Prabhjot  
+### Detailed Work Completed in Sprint
 
-### Issues
-- Sprint plans are cursory or absent.  
-- Demo preparation was insufficient, with only 14 stories successfully demonstrated.
+1. **Entrant List Enhancements**:  
+   - Developed features for **Selected List, Cancelled List, and Attendee List** to manage participants.  
+   - Led by Fuad and Rik, including edge case handling and basic UI updates.  
+
+2. **Completion of User Stories**:  
+   - Finalized remaining functionalities related to the **User role**, focusing on profile updates and interaction features.  
+   - Completed by Prabhjot with minor bug fixes and testing.  
+
+3. **Notifications Implementation**:  
+   - Designed and implemented notification delivery for user interactions and updates.  
+   - Developed and tested by Rik, ensuring seamless integration across the application.  
+
+4. **Event Poster Management**:  
+   - Added functionality to allow users to upload and update event posters.  
+   - Implemented by Kanishk with an emphasis on file handling and UI responsiveness.  
+
+5. **SwipeRefreshLayout Integration**:  
+   - Added swipe-to-refresh functionality for relevant pages to improve user experience.  
+   - Completed by Fuad, covering activity lifecycle interactions and UI refresh states.  
+
+6. **Bug Fixes Across Modules**:  
+   - Addressed several critical and minor bugs identified during user story testing.  
+   - Contributions made by Fuad, Rik, Kanishk, Prabhjot, and Kaustav, ensuring smoother functionality.  
+
+### Sprint Issues
+- **Planning**: Sprint plans were cursory, lacking clarity on individual responsibilities and timelines.  
+- **Demo Preparation**: The previous demo was insufficiently rehearsed, resulting in only 14 stories being successfully demonstrated.  
 
 ### Actions
-- Develop detailed sprint plans and review them regularly.  
-- Include the completed work in the next sprint retrospective for acknowledgment and validation.  
-- Rehearse demos to ensure smooth and comprehensive presentations.
+1. **Sprint Planning Improvement**:  
+   - Develop detailed sprint plans in advance, allocating specific tasks and timelines to each member.  
+   - Use the backlog to prioritize stories and coordinate progress updates during daily standups.  
 
----
+2. **Demo Preparation**:  
+   - Conduct thorough rehearsal sessions to ensure a seamless demo.  
+   - Assign roles for the demo, such as narrators, demonstrators, and troubleshooters.  
 
-## Bug Fixes
-- Fixed bugs in various modules: Fuad, Rik, Kanishk, Prabhjot, and Kaustav  
+3. **Backlog Refinement**:  
+   - Incorporate all completed tasks (e.g., Entrant List, Notifications, SwipeRefreshLayout) into the backlog with proper tagging.  
+   - Regularly update the backlog to track new tasks, in-progress items, and completed work.
 
 ---
 
